@@ -1,0 +1,25 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    environment:
+      PORT: 3000
+      GATEWAY_BASE_URL: ${GATEWAY_BASE_URL:-https://sandbox.example.invalid}
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:-replace-with-sandbox-token}
+      WEBHOOK_SECRET: ${WEBHOOK_SECRET:-replace-with-webhook-secret}
+      DATABASE_PATH: /app/data/payments.sqlite
+    volumes:
+      - payments-data:/app/data
+    expose:
+      - "3000"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  payments-data:
